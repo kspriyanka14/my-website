@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+
+/*
+ * Tailwind CSS v4 - CSS-first configuration using @theme directive
+ * Design tokens are defined here to create utility classes
+ */
+@theme {
+  /* Custom breakpoints */
+  --breakpoint-xs: 450px;
+  --breakpoint-2xs: 380px;
+
+  /* Container */
+  --container-2xl: 1400px;
+
+  /*
+   * Amber (Golden Warm) Palette — WCAG 2.2 AAA Compliant
+   * Based on Tailwind Amber scale
+   *
+   * amber-500 #f59e0b | amber-400 #fbbf24 | amber-300 #fcd34d
+   * amber-600 #d97706 | amber-900 #78350f | Near-black #141414
+   */
+
+  /* Primary: amber-500 — buttons, menu panel, CTAs */
+  --color-primary: hsl(38 92% 50%);
+  --color-primary-foreground: hsl(0 0% 9%);
+
+  /* Secondary: amber-300 — lighter warm accent */
+  --color-secondary: hsl(46 97% 65%);
+  --color-secondary-foreground: hsl(0 0% 9%);
+
+  /* Accent: amber-900 — deep warm brown for links on light bg, sweep */
+  --color-accent: hsl(22 78% 26%);
+  --color-accent-foreground: hsl(0 0% 100%);
+
+  /* Warm: amber-400 — hero accent text on dark backgrounds */
+  --color-warm: hsl(43 96% 56%);
+
+  /* Muted: Neutral dark surfaces */
+  --color-muted: hsl(0 0% 15%);
+  --color-muted-foreground: hsl(0 0% 64%);
+
+  /* Page background: Near-black */
+  --color-background: hsl(0 0% 8%);
+  --color-foreground: hsl(0 0% 100%);
+
+  /* Card: Warm off-white — light sections */
+  --color-card: hsl(60 33% 97%);
+  --color-card-foreground: hsl(0 0% 9%);
+
+  /* Borders & inputs */
+  --color-border: hsl(0 0% 40%);
+  --color-input: hsl(0 0% 40%);
+  --color-ring: hsl(32 95% 44%);
+
+  /* Border radius */
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+
+  /* Font family */
+  --font-sans: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-mono, ui-monospace, monospace);
+}
+
+/* Base styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+  }
+
+  /* Focus visible styles for accessibility */
+  :focus-visible {
+    @apply ring-2 ring-primary ring-offset-2 ring-offset-background outline-none;
+  }
+
+  /* Skip link for accessibility */
+  .skip-link {
+    @apply absolute top-4 left-4 z-[100] -translate-y-16 rounded-md bg-primary px-4 py-2 text-primary-foreground transition-transform focus:translate-y-0;
+  }
+}
+
+/* Scrollbar - auto-hide overlay style (like macOS) */
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable; /* Prevents layout shift when scrollbar appears/disappears */
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: transparent transparent; /* Firefox - hidden by default */
+}
+
+/* Show scrollbar on scroll/hover (Firefox) */
+html.is-scrolling,
+html:hover {
+  scrollbar-color: hsl(0 0% 15%) transparent;
+}
+
+/* WebKit scrollbar (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Scrollbar thumb - hidden by default, shown when scrolling */
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+/* Show scrollbar when scrolling or hovering */
+html.is-scrolling::-webkit-scrollbar-thumb,
+html:hover::-webkit-scrollbar-thumb {
+  background: hsl(0 0% 15%);
+}
+
+html.is-scrolling::-webkit-scrollbar-thumb:hover,
+html:hover::-webkit-scrollbar-thumb:hover {
+  background: hsl(38 92% 50%);
+}
+
+/* Amber diagonal gradient — matches logo SVG: amber-300 → 400 → 500 → 600 */
+@layer components {
+  .bg-amber-gradient {
+    background: linear-gradient(to bottom right, #fcd34d, #fbbf24, #f59e0b, #d97706);
+  }
+
+  .text-amber-gradient {
+    background: linear-gradient(to bottom right, #fcd34d, #fbbf24, #f59e0b, #d97706);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-bottom: 0.15em;
+  }
+}
+
+/* Hover variants — outside @layer for specificity over Tailwind utilities */
+.hover-bg-amber-gradient:hover {
+  background: linear-gradient(to bottom right, #fcd34d, #fbbf24, #f59e0b, #d97706);
+}
+
+.hover-text-amber-gradient:hover {
+  background: linear-gradient(to bottom right, #fcd34d, #fbbf24, #f59e0b, #d97706);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
