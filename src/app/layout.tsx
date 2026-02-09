@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
+import Animations from './animations';
 
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
@@ -84,12 +85,14 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <main
-          id="main-content"
-          className="flex flex-col bg-background text-foreground"
-        >
-          {children}
-        </main>
+        <Animations>
+          <main
+            id="main-content"
+            className="flex flex-col bg-background text-foreground"
+          >
+            {children}
+          </main>
+        </Animations>
       </body>
     </html>
   );
