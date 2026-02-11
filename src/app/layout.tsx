@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import Animations from './animations';
+import Header from '@/components/layout/Header';
 
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
@@ -86,6 +87,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Animations>
+          <Header />
           <main
             id="main-content"
             className="flex flex-col bg-background text-foreground"
