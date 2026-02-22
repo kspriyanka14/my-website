@@ -16,7 +16,7 @@ const taglineHighlight = 'me';
 
 // Size classes — match ContactHero exactly
 const nameSize = 'text-[clamp(1.5rem,6vw,7rem)]';
-const taglineSize = 'text-[clamp(1.4rem,4.5vw,5rem)]';
+const taglineSize = 'text-[clamp(1.4rem,4vw,4.5rem)]';
 
 // Collision intensity multiplier
 const COLLISION_INTENSITY = 2;
