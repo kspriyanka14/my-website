@@ -29,7 +29,7 @@ export default function Description() {
   return (
     <div
       ref={description}
-      className="relative flex flex-col justify-center gap-8 bg-card p-8 text-card-foreground sm:mt-[200px] sm:flex-row sm:p-20"
+      className="relative flex flex-col justify-center gap-12 bg-card p-8 text-card-foreground sm:mt-[200px] sm:flex-row sm:p-20"
     >
       <div className="sm:flex-[3]">
         <p className="m-0 gap-2 text-base leading-snug sm:text-3xl">
@@ -48,7 +48,7 @@ export default function Description() {
             </span>
           ))}
         </p>
-        <p className="m-0 mt-2 gap-2 text-base leading-snug sm:text-3xl">
+        <p className="m-0 mt-4 gap-2 text-base leading-snug sm:text-3xl">
           {phrase2.split(' ').map((word, index) => (
             <span
               key={`p2-${index}`}
