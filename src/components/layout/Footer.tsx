@@ -86,7 +86,7 @@ export default function Footer() {
                       className={cn(
                         'flex h-10 w-10 items-center justify-center',
                         'rounded-full bg-muted text-muted-foreground',
-                        'hover:bg-primary hover:text-primary-foreground',
+                        'hover-bg-amber-gradient hover:text-primary-foreground',
                         'transition-colors duration-200',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
                       )}
@@ -101,7 +101,7 @@ export default function Footer() {
             <p className="text-sm text-muted-foreground">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="hover:text-warm"
+                className="hover-text-amber-gradient"
                 aria-label={`Email ${personalInfo.email}`}
               >
                 {personalInfo.email}
@@ -123,3 +123,4 @@ export default function Footer() {
     </footer>
   );
 }
+
