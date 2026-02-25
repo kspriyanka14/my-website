@@ -274,6 +274,137 @@ export interface CaseStudyData {
   };
 }
 
+/* ── Peer-Tutor Connect Revamped Case Study Types ── */
+
+/** Video hero section data */
+export interface CaseStudyVideoHero {
+  title: string;
+  hook: string;
+  videoEmbedUrl: string;
+}
+
+/** Points/list — either numbered or bullet, with optional per-item titles */
+export interface ContentPoints {
+  numbered?: boolean;
+  items: { title?: string; description: string }[];
+}
+
+/** Base content block — used by Research tabs, Design Principles tabs, Reflection */
+export interface ContentBlock {
+  title: string;
+  paragraphs: string[];
+  points?: ContentPoints;
+  links?: { label: string; url: string }[];
+  conclusion?: string;
+}
+
+/** Tab content extending ContentBlock with tab metadata */
+export interface TabContentItem extends ContentBlock {
+  id: string;
+  label: string;
+}
+
+/** Research section data */
+export interface CaseStudyResearch {
+  sectionTitle: string;
+  tabs: TabContentItem[];
+}
+
+/** Persona data */
+export interface CaseStudyPersona {
+  name: string;
+  demographics: string;
+  imageSrc: string;
+  imageAlt: string;
+  keyQuote: string;
+  paragraphs: string[];
+  points?: string[];
+}
+
+/** User story data */
+export interface CaseStudyUserStory {
+  title: string;
+  paragraphs: string[];
+}
+
+/** User research section data */
+export interface CaseStudyUserResearch {
+  sectionTitle: string;
+  persona: CaseStudyPersona;
+  userStory: CaseStudyUserStory;
+  storyboard: {
+    imageSrc: string;
+    imageAlt: string;
+    description?: string;
+  };
+}
+
+/** Image for carousels */
+export interface CarouselImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+/** Prototype iteration data */
+export interface PrototypeIteration {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  images: CarouselImage[];
+  usersTested: number;
+  keyChanges?: string[];
+  userFeedback?: string[];
+  link?: { label: string; url: string };
+}
+
+/** Prototyping section data */
+export interface CaseStudyPrototyping {
+  sectionTitle: string;
+  paperPrototype: PrototypeIteration;
+  medFiPrototype: PrototypeIteration;
+  hiFiIterations: PrototypeIteration[];
+}
+
+/** Result metric card data */
+export interface ResultMetricCard {
+  value: string;
+  label: string;
+  detail?: string;
+}
+
+/** Design results section data */
+export interface CaseStudyDesignResults {
+  sectionTitle: string;
+  principlesTabs: TabContentItem[];
+  results: {
+    title: string;
+    description: string;
+    metrics?: ResultMetricCard[];
+    iterationComparison?: {
+      metric: string;
+      iteration1: string;
+      iteration2: string;
+      iteration3: string;
+      improvement: string;
+    }[];
+  };
+  reflection: ContentBlock;
+}
+
+/** Complete revamped Peer-Tutor Connect case study data */
+export interface PeerTutorCaseStudyData {
+  slug: string;
+  title: string;
+  subtitle: string;
+  videoHero: CaseStudyVideoHero;
+  research: CaseStudyResearch;
+  userResearch: CaseStudyUserResearch;
+  prototyping: CaseStudyPrototyping;
+  designResults: CaseStudyDesignResults;
+}
+
 /**
  * Personal/bio data
  */

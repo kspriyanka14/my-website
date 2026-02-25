@@ -36,3 +36,10 @@ export {
   getEducationTimeline,
   getCertificationsTimeline,
 } from './about';
+
+// Case Studies
+export {
+  peerTutorData,
+  getPeerTutorData,
+  getAllCaseStudySlugs,
+} from './case-studies';
