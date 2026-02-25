@@ -155,6 +155,33 @@ html:hover::-webkit-scrollbar-thumb:hover {
   -webkit-text-fill-color: transparent;
 }
 
+/* Teal-to-emerald diagonal gradient — for Peer-Tutor Connect case study: teal-500 → teal-600 → emerald-600 → emerald-700 */
+@layer components {
+  .bg-teal-gradient {
+    background: linear-gradient(to bottom right, #14b8a6, #0d9488, #059669, #047857);
+  }
+
+  .text-teal-gradient {
+    background: linear-gradient(to bottom right, #14b8a6, #0d9488, #059669, #047857);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-bottom: 0.15em;
+  }
+}
+
+/* Teal-to-emerald hover variants — outside @layer for specificity */
+.hover-bg-teal-gradient:hover {
+  background: linear-gradient(to bottom right, #14b8a6, #0d9488, #059669, #047857);
+}
+
+.hover-text-teal-gradient:hover {
+  background: linear-gradient(to bottom right, #14b8a6, #0d9488, #059669, #047857);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
