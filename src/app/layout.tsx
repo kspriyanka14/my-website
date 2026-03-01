@@ -83,6 +83,35 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className={`overflow-x-hidden ${inter.className}`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Priyanka Kavali Subramanyam',
+              jobTitle: 'Product Designer / UI/UX Designer & Researcher',
+              url: 'https://priyankaks.com',
+              email: 'mailto:priyankaks0114@gmail.com',
+              sameAs: [
+                'https://github.com/kspriyanka14',
+                'https://www.linkedin.com/in/priyankaks0114',
+                'https://www.instagram.com/priyanshi_k_s',
+              ],
+              knowsAbout: [
+                'UI/UX Design',
+                'User Research',
+                'Product Design',
+                'Full Stack Development',
+                'React',
+                'Next.js',
+                'TypeScript',
+                'Accessibility',
+                'Design Thinking',
+              ],
+            }),
+          }}
+        />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
