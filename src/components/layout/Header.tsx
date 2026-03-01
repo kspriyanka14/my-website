@@ -16,6 +16,10 @@ import Logo from '@/components/ui/Logo';
 export default function Header() {
   const pathname = usePathname();
   const isHomepage = pathname === '/';
+  const isCaseStudy = pathname.startsWith('/case-study');
+
+  // Case study pages render their own navigation
+  if (isCaseStudy) return null;
 
   return (
     <>

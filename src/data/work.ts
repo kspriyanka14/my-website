@@ -25,6 +25,7 @@ The application meets WCAG 2.2 AAA guidelines, scoring 100 out of 100 on Lightho
 The frontend is built with React, Vite, and Tailwind CSS, and the backend runs on Node.js with Express and MongoDB, with Jest and Supertest for testing.`,
     mainImage: '/images/work/peer-tutor-connect/peertutorconnect.webp',
     githubUrl: 'https://github.com/kspriyanka14/peer-tutor-connect',
+    caseStudyUrl: '/case-study/peer-tutor-connect',
     techStack: [
       'React',
       'Vite',
