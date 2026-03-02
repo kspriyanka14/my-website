@@ -35,12 +35,12 @@ export default function PillButton({
     timeline.current
       .to(
         circle.current,
-        { top: '-25%', width: '150%', duration: 0.35, ease: 'power3.in' },
+        { top: '-25%', width: '150%', duration: 0.2, ease: 'power3.in' },
         'enter'
       )
       .to(
         circle.current,
-        { top: '-150%', width: '125%', duration: 0.15 },
+        { top: '-150%', width: '125%', duration: 0.12 },
         'exit'
       );
   }, []);
@@ -55,7 +55,7 @@ export default function PillButton({
     timeoutId.current = setTimeout(() => {
       setIsHovered(false);
       timeline.current?.play();
-    }, 250);
+    }, 300);
   };
 
   return (

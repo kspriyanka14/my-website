@@ -12,7 +12,7 @@ export const socialLinks: SocialLink[] = [
     primary: true,
     username: 'kspriyanka14',
     displayText: 'github.com/kspriyanka14',
-    displayOrder: 1,
+    displayOrder: 3,
   },
   {
     name: 'LinkedIn',
@@ -30,7 +30,7 @@ export const socialLinks: SocialLink[] = [
     primary: true,
     username: 'priyanshi_k_s',
     displayText: 'instagram.com/priyanshi_k_s',
-    displayOrder: 3,
+    displayOrder: 4,
   },
 ];
 
